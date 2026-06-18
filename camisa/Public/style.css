@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --pink:#ff8dc7;
+  --pink-light:#ffe0f0;
+  --purple:#b388ff;
+  --purple-light:#ede4ff;
+  --blue:#8fd8ff;
+  --blue-light:#e4f7ff;
+  --white:#ffffff;
+  --dark:#5a4d6d;
+  --soft:#fff9fd;
+  --border:#ead9ff;
+  --red:#ff6b8a;
+  --green:#58d68d;
+  --orange:#ffc857;
+}
+
+body{
+  font-family:'Quicksand',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--dark);
+  background:
+  radial-gradient(circle at 10% 10%,rgba(255,141,199,.35),transparent 25%),
+  radial-gradient(circle at 90% 20%,rgba(179,136,255,.35),transparent 25%),
+  radial-gradient(circle at 20% 90%,rgba(143,216,255,.35),transparent 25%),
+  linear-gradient(135deg,#fff7fc,#f8f2ff,#eef8ff);
+}
+
+body::before{
+  content:"🌸";
+  position:fixed;
+  top:60px;
+  left:60px;
+  font-size:90px;
+  opacity:.12;
+  z-index:-1;
+  animation:flotar 6s ease-in-out infinite;
+}
+
+body::after{
+  content:"🦋";
+  position:fixed;
+  right:70px;
+  bottom:60px;
+  font-size:90px;
+  opacity:.12;
+  z-index:-1;
+  animation:flotar 8s ease-in-out infinite;
+}
+
+@keyframes flotar{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+
+.oculto{display:none!important;}
+
+.auth-screen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+}
+
+.auth-container{
+  width:100%;
+  max-width:1200px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:30px;
+}
+
+.auth-brand{
+  background:linear-gradient(135deg,#ff8dc7,#b388ff,#8fd8ff);
+  color:white;
+  border-radius:35px;
+  padding:50px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:0 20px 50px rgba(179,136,255,.3);
+}
+
+.badge{
+  display:inline-block;
+  width:fit-content;
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(255,255,255,.2);
+  backdrop-filter:blur(10px);
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.auth-brand h1{
+  font-size:clamp(40px,5vw,65px);
+  line-height:1;
+  margin-bottom:20px;
+}
+
+.auth-card-app,
+.card{
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(18px);
+  border:2px solid rgba(255,255,255,.6);
+  border-radius:30px;
+  box-shadow:0 12px 35px rgba(179,136,255,.15);
+}
+
+.auth-card-app{
+  padding:28px;
+}
+
+.auth-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#f5eeff;
+  padding:6px;
+  border-radius:18px;
+  margin-bottom:20px;
+}
+
+.tab-btn{
+  background:transparent;
+  color:var(--dark);
+}
+
+.tab-btn.activo{
+  background:linear-gradient(135deg,#ff8dc7,#b388ff);
+  color:white;
+}
+
+.auth-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.hero{
+  background:linear-gradient(135deg,#ff8dc7,#b388ff,#8fd8ff);
+  color:white;
+  text-align:center;
+  padding:60px 20px 120px;
+  border-radius:0 0 80px 80px;
+  position:relative;
+}
+
+.hero::before{
+  content:"✦ ✦ ✦";
+  position:absolute;
+  right:40px;
+  top:20px;
+  font-size:28px;
+}
+
+.hero::after{
+  content:"♡";
+  position:absolute;
+  left:50px;
+  bottom:20px;
+  font-size:40px;
+}
+
+.contenedor{
+  width:90%;
+  max-width:1200px;
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+.card{
+  padding:25px;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+}
+
+.profile-card{
+  grid-column:1/3;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.profile-info{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.avatar{
+  width:80px;
+  height:80px;
+  border-radius:24px;
+  background:linear-gradient(135deg,#ff8dc7,#b388ff,#8fd8ff);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  font-weight:700;
+}
+
+.section-title{
+  margin-bottom:18px;
+}
+
+.section-title h2{
+  font-size:28px;
+}
+
+.formulario{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+label{
+  font-weight:700;
+}
+
+input,textarea{
+  width:100%;
+  padding:14px;
+  border-radius:18px;
+  border:2px solid var(--border);
+  font-family:inherit;
+}
+
+input:focus,textarea:focus{
+  outline:none;
+  border-color:var(--purple);
+  box-shadow:0 0 0 5px rgba(179,136,255,.15);
+}
+
+button{
+  border:none;
+  border-radius:18px;
+  padding:14px;
+  font-weight:700;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(135deg,#ff8dc7,#b388ff);
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-3px);
+}
+
+.btn-secondary{
+  background:linear-gradient(135deg,#8fd8ff,#b388ff);
+}
+
+.btn-edit{
+  background:linear-gradient(135deg,#58d68d,#8fd8ff);
+}
+
+.btn-cancel{
+  background:linear-gradient(135deg,#ffc857,#ff8dc7);
+}
+
+.btn-delete{
+  background:linear-gradient(135deg,#ff6b8a,#ff8dc7);
+}
+
+.profile-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.camiseta-preview{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:450px;
+}
+
+#camisetaSvg{
+  width:100%;
+  max-width:400px;
+  filter:drop-shadow(0 15px 30px rgba(179,136,255,.25));
+  animation:camisa 4s ease-in-out infinite;
+}
+
+@keyframes camisa{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+.parte-camiseta{
+  cursor:pointer;
+  transition:.2s;
+}
+
+.parte-camiseta:hover{
+  opacity:.9;
+}
+
+.lista-disenos{
+  grid-column:1/3;
+}
+
+.tarjeta-camiseta{
+  background:white;
+  border:2px solid var(--border);
+  border-radius:22px;
+  padding:20px;
+  margin-top:15px;
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:15px;
+}
+
+.color-box{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+.mini-camisa,
+.acciones-crud,
+.estrellas{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.mensaje-vacio{
+  background:#fff;
+  border:2px dashed var(--border);
+  padding:20px;
+  border-radius:20px;
+}
+
+@media(max-width:850px){
+
+  .auth-container,
+  .contenedor{
+    grid-template-columns:1fr;
+  }
+
+  .profile-card,
+  .lista-disenos{
+    grid-column:1;
+  }
+
+  .profile-card{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .tarjeta-camiseta{
+    grid-template-columns:1fr;
+  }
+
+  .auth-brand h1{
+    font-size:42px;
+  }
+}
